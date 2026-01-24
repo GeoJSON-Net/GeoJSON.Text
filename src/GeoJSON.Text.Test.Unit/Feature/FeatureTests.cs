@@ -1,4 +1,3 @@
-using GeoJSON.Text.Feature;
 using GeoJSON.Text.Geometry;
 using NUnit.Framework;
 using System;
