@@ -25,7 +25,7 @@ namespace GeoJSON.Text.Tests.Feature
             Assert.IsTrue(feature.Properties.ContainsKey("name"));
             Assert.AreEqual(feature.Properties["name"].ToString(), "Dinagat Islands");
 
-            Assert.AreEqual((FeatureId)"test-id", feature.Id);
+            Assert.AreEqual("test-id", feature.Id);
 
             Assert.AreEqual(GeoJSONObjectType.Point, feature.Geometry.Type);
         }
@@ -44,7 +44,7 @@ namespace GeoJSON.Text.Tests.Feature
             Assert.IsTrue(feature.Properties.ContainsKey("name"));
             Assert.AreEqual(feature.Properties["name"].ToString(), "Dinagat Islands");
 
-            Assert.AreEqual((FeatureId)17, feature.Id);
+            Assert.AreEqual(17, feature.Id);
 
             Assert.AreEqual(GeoJSONObjectType.Point, feature.Geometry.Type);
         }

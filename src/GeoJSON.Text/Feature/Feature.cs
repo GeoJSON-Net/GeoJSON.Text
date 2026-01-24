@@ -315,7 +315,10 @@ namespace GeoJSON.Text.Feature
         }
     }
 
-    public sealed class FeatureId : IEquatable<FeatureId>
+    public sealed class FeatureId : IEquatable<FeatureId>, 
+                                    IEquatable<string>, 
+                                    IEquatable<ulong>, IEquatable<uint>, IEquatable<ushort>, IEquatable<byte>,
+                                    IEquatable<long>, IEquatable<int>, IEquatable<short>, IEquatable<sbyte>
     {
         private readonly string _strId;
         private readonly ulong? _numId;
@@ -334,6 +337,16 @@ namespace GeoJSON.Text.Feature
         public override int GetHashCode() => (_strId.GetHashCode() * 397) ^ _numId.GetHashCode();
 
         public bool Equals(FeatureId other) => _strId == other._strId && _numId == other._numId;
+
+        public bool Equals(string other) => Equals((FeatureId)other);
+        public bool Equals(ulong other) => Equals((FeatureId)other);
+        public bool Equals(uint other) => Equals((FeatureId)other);
+        public bool Equals(ushort other) => Equals((FeatureId)other);
+        public bool Equals(byte other) => Equals((FeatureId)other);
+        public bool Equals(long other) => other >= 0 && Equals((ulong)other);
+        public bool Equals(int other) => other >= 0 && Equals((ulong)other);
+        public bool Equals(short other) => other >= 0 && Equals((ulong)other);
+        public bool Equals(sbyte other) => other >= 0 && Equals((ulong)other);
 
         public override bool Equals(object obj) => obj is FeatureId id && Equals(id);
 
